@@ -1,91 +1,132 @@
 <!DOCTYPE html>
-
-<html>
+<html lang="fr">
   <head>
     <meta charset="utf-8" />
-    <title>Arkanoid</title>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Break Brick — jeu de casse-briques au clavier, jouable sur ordinateur."
+    />
+    <title>Break Brick</title>
     <link rel="stylesheet" href="./asset/css/style.css" />
     <link rel="shortcut icon" href="./asset/image/logo.jpeg" />
   </head>
 
   <body>
-    <div class="title">
+    <header class="site-header">
+      <img class="logo" src="./asset/image/logo.jpeg" alt="" width="56" height="56" />
+      <p class="eyebrow">Casse-briques</p>
       <h1>Break Brick</h1>
-    </div>
-    <div class="flex">
-      <div class="wrapper">
-        <div class="card">
-          <div class="item-front"><h3>Les Règles</h3></div>
-          <div class="item-back">
-            <div class="content">
-              <div class="item-title">
-                <h4>Explications :</h4>
-              </div>
-              <div class="item-text">
-                <p>
-                  -Au début du jeu vous avez 3 vies et vous en perdez une à
-                  chaque fois que la balle tombe<br />
-                  <br />
-                  -Vous gagnez des points quand les briques se cassent et vous
-                  passez au niveau suivant<br />
-                  <br />
-                  -Vous gagnez quand toutes les briques sont détruites<br />
-                  <br />
-                  -Vous perdez quand vous n'avez plus de vie<br />
-                  <br />
-                </p>
+    </header>
+
+    <main class="layout">
+      <article class="flip flip-rules">
+        <div class="flip-inner">
+          <div class="face face-front">
+            <h2>Les règles</h2>
+            <p>Vies, score et fin de partie</p>
+          </div>
+          <div class="face face-back">
+            <h3>Comment jouer</h3>
+            <ul>
+              <li>Vous commencez avec 3 vies. Vous en perdez une quand la balle tombe.</li>
+              <li>Chaque brique cassée rapporte 10 points.</li>
+              <li>
+                Une capsule tombe de temps en temps. Rattrapez-la : raquette large ou
+                rapide, balle lente ou en plus, points doublés, +50, filet, onde de choc
+                ou une vie.
+              </li>
+              <li>Un niveau terminé accélère la balle. Il y a 3 niveaux.</li>
+              <li>Vous gagnez quand toutes les briques sont détruites.</li>
+              <li>Vous perdez quand il ne reste plus de vie.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+
+      <section class="stage" aria-label="Aire de jeu">
+        <div class="screen">
+          <canvas id="jeu" width="650" height="500">
+            Votre navigateur ne peut pas afficher le jeu.
+          </canvas>
+
+          <div id="msg">
+            <p class="kicker">3 vies · 3 niveaux</p>
+            <p id="message">Bienvenue dans le jeu</p>
+            <button type="button" id="play">Lancer la partie</button>
+            <p id="credits">Créé par Antoine RICHARD</p>
+          </div>
+
+          <div id="pause" role="dialog" aria-modal="true" aria-label="Pause">
+            <div class="dialog">
+              <img id="pause1" src="./asset/image/pause.jpg" alt="Pause" />
+              <div class="dialog-actions">
+                <button type="button" id="resume">Reprendre</button>
+                <button type="button" id="restart">Rejouer</button>
               </div>
             </div>
           </div>
-        </div>
-      </div>
 
-      <div class="wrapper2">
-        <div class="card2">
-          <div class="item-front"><h3>Les Touches</h3></div>
-          <div class="item-back">
-            <div class="content">
-              <div class="item-title">
-                <h4>Explications</h4>
-              </div>
-              <div class="item-text">
-                <p>
-                  -espace : permet de lancer le jeu ainsi qu'augmenter 
-                  la vitesse de la barre et de la balle
-                  <br />
-                  <br />
-                  -échap : permet d'afficher un petit menu pause
-                  <br />
-                  <br />
-                  -la flèche de gauche : permet de bouger la barre à gauche
-                  <br />
-                  <br />
-                  -la flèche de droite : permet de bouger la barre à droite
-                  <br />
-                </p>
-              </div>
-            </div>
+          <div id="gameover" role="dialog" aria-modal="true" aria-label="Fin de partie">
+            <img id="lose" src="./asset/image/game_over.jpg" alt="Partie perdue" />
+            <img id="won" src="./asset/image/win.jpg" alt="Partie gagnée" />
+            <button type="button" id="restart1">Rejouer</button>
+          </div>
+
+          <div id="device-lock" class="device-lock" role="alert">
+            <p class="device-kicker">Ordinateur uniquement</p>
+            <h2>Le jeu n’est disponible que sur&nbsp;PC</h2>
+            <p>
+              Break Brick se joue au clavier. Ouvrez cette page sur un ordinateur
+              pour jouer.
+            </p>
           </div>
         </div>
-      </div>
-    </div>
-    <div id="msg">
-      <h1 id="message">Bienvenue dans le jeu</h1>
-      <div id="credits"> Créé par : Antoine RICHARD </div> 
-    </div> 
+        <p class="hint">Espace lance la partie · flèches pour la raquette · Échap pour la pause</p>
+      </section>
 
-    <div id="pause">
-      <img id="pause1" src="./asset/image/pause.jpg" alt="titre" >
-      <div id="resume">Resume</div>
-      <div id="restart">Play Again !</div>
-    </div>
-    <div id="gameover">
-      <img id="lose" src="./asset/image/game_over.jpg" alt="game over">
-      <img id="won" src="./asset/image/win.jpg" alt="win">
-      <div id="restart1">Play Again !</div>
-    </div>
-    <canvas id="jeu" width="650" height="500"></canvas>
+      <article class="flip flip-keys">
+        <div class="flip-inner">
+          <div class="face face-front">
+            <h2>Les touches</h2>
+            <p>Clavier, sur ordinateur</p>
+          </div>
+          <div class="face face-back">
+            <h3>Commandes</h3>
+            <ul>
+              <li>Espace lance la partie.</li>
+              <li>La flèche gauche déplace la raquette à gauche.</li>
+              <li>La flèche droite déplace la raquette à droite.</li>
+              <li>Échap affiche le menu pause.</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer class="mentions">
+      <p>Projet personnel d’Antoine RICHARD · aucune collecte de données.</p>
+      <details>
+        <summary>Mentions légales</summary>
+        <p>
+          <strong>Éditeur.</strong> Antoine RICHARD, particulier. Break Brick est un jeu de
+          casse-briques jouable dans le navigateur, proposé à titre personnel et non commercial.
+        </p>
+        <p>
+          <strong>Publication.</strong> Lorsqu’il est mis en ligne, le site est associé au nom de
+          domaine arichard-arkanoid.fr. La partie se déroule uniquement sur votre appareil.
+        </p>
+        <p>
+          <strong>Données personnelles.</strong> Pas de compte, pas de cookie et pas de traceur.
+          Le score, les vies et le niveau restent en mémoire le temps de la partie.
+        </p>
+        <p>
+          <strong>Propriété intellectuelle.</strong> Textes, code et habillage relèvent de leur
+          auteur. Break Brick n’est pas affilié aux éditeurs des jeux de casse-briques classiques.
+        </p>
+      </details>
+    </footer>
+
     <script src="./asset/js/components.js"></script>
     <script src="./asset/js/script.js"></script>
   </body>
